@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Projects{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="{% url 'home' %}" class="brand">My Projects</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}
+        <section class="hero">
+            <h1>Django Projects</h1>
+            <p>Select a project below to explore.</p>
+        </section>
+
+        <section class="projects-grid">
+            <a href="{% url 'portfolio:home' %}" class="project-card">
+                <div class="card-icon">💼</div>
+                <h2>My Portfolio</h2>
+                <p>Education, skills, and contact details in one place.</p>
+                <span class="card-link">Open Project →</span>
+            </a>
+
+            <a href="{% url 'book_list' %}" class="project-card">
+                <div class="card-icon">📚</div>
+                <h2>Library Management System</h2>
+                <p>Browse and manage the book collection easily.</p>
+                <span class="card-link">Open Project →</span>
+            </a>
+        </section>
+        {% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 My Projects | Made with Django ❤️</p>
+    </footer>
+</body>
+
+</html>
